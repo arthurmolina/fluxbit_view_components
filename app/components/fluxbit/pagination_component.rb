@@ -161,7 +161,7 @@ class Fluxbit::PaginationComponent < Fluxbit::Component
   end
 
   def series
-    return @pagy.series(size: @size) if @pagy && @pagy.respond_to?(:series, true)
+    return @pagy.send(:series, size: @size) if @pagy && @pagy.respond_to?(:series, true)
     return [] if @size.zero?
 
     [].tap do |series|
